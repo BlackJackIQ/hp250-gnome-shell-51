@@ -1,0 +1,30 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  validate-esm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install gjs and glib2 tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gjs libglib2.0-bin
+      - name: Validate install.sh, schemas, metadata.json, and SpiderMonkey ESM
+        run: |
+          bash -n install.sh
+          for s in extensions/*/schemas; do glib-compile-schemas --strict "$s"; done
+          python3 - <<'PY'
+          import json, pathlib
+          metas = sorted(pathlib.Path("extensions").glob("hp250g6-*@local/metadata.json"))
+          assert len(metas) == 4
+          for m in metas:
+              d = json.loads(m.read_text())
+              assert "51" in d["shell-version"]
+              print("META_OK", d["uuid"], d["shell-version"])
+          PY
+          gjs -c '
+          const GLib = imports.gi.GLib;
+          for (const p of ARGV) {
+            const [, bytes] = GLib.file_get_contents(p);
+            Reflect.parse(new TextDecoder().decode(bytes), {target: "module"});
+            print("JS_ESM_OK " + p);
+          }
+          ' extensions/hp250g6-*@local/*.js

@@ -1,0 +1,15 @@
+{
+  "uuid": "hp250g6-updater@local",
+  "name": "HP 250 G6: Автообновление системы",
+  "description": "Фоновое обновление (pacman и AUR через paru в /tmp) после входа в GNOME с постоянным уведомлением в шторке",
+  "session-modes": [
+    "user",
+    "unlock-dialog"
+  ],
+  "shell-version": [
+    "51",
+    "52"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.hp250g6-updater",
+  "version-name": "1"
+}
