@@ -4,7 +4,7 @@ import GLib from 'gi://GLib';
 import Gtk from 'gi://Gtk';
 import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
-const SYS_CTL = '/usr/local/bin/hp250g6-sys-ctl';
+const SYS_CTL = '/usr/local/bin/hp250-sys-ctl';
 
 function runAsync(argv, cancellable, cb) {
     try {
@@ -23,7 +23,7 @@ function runAsync(argv, cancellable, cb) {
     }
 }
 
-export default class Hp250G6SystemPreferences extends ExtensionPreferences {
+export default class Hp250SystemPreferences extends ExtensionPreferences {
     fillPreferencesWindow(window) {
         const page = new Adw.PreferencesPage({
             title: 'Система и сеть',

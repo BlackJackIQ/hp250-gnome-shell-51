@@ -3,7 +3,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 DST="$HOME/.local/share/gnome-shell/extensions"
 mkdir -p "$DST"
-for dir in "$ROOT"/extensions/hp250g6-*@local; do
+for dir in "$ROOT"/extensions/hp250-*@local; do
   [ -d "$dir" ] || continue
   uuid="$(basename "$dir")"
   rm -rf "$DST/$uuid"

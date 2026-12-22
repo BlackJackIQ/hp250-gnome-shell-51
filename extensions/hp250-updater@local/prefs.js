@@ -4,7 +4,7 @@ import GLib from 'gi://GLib';
 import Gtk from 'gi://Gtk';
 import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
-const LOG_PATH = GLib.build_filenamev([GLib.get_home_dir(), '.cache', 'hp250g6-updater.log']);
+const LOG_PATH = GLib.build_filenamev([GLib.get_home_dir(), '.cache', 'hp250-updater.log']);
 
 const MODES = [
     {id: 'auto', label: 'Устанавливать автоматически'},
@@ -41,7 +41,7 @@ function runAsync(argv, cancellable, cb) {
     }
 }
 
-export default class Hp250G6UpdaterPreferences extends ExtensionPreferences {
+export default class Hp250UpdaterPreferences extends ExtensionPreferences {
     fillPreferencesWindow(window) {
         const settings = this.getSettings();
         const page = new Adw.PreferencesPage({
@@ -150,8 +150,8 @@ export default class Hp250G6UpdaterPreferences extends ExtensionPreferences {
         refreshPacnew();
 
         const subId = Gio.DBus.session.signal_subscribe(
-            'org.gnome.Shell', 'org.hp250g6.Updater', 'Finished',
-            '/org/hp250g6/Updater', null, Gio.DBusSignalFlags.NONE,
+            'org.gnome.Shell', 'org.hp250.Updater', 'Finished',
+            '/org/hp250/Updater', null, Gio.DBusSignalFlags.NONE,
             (_c, _s, _p, _i, _sig, params) => {
                 if (closed) return;
                 try {
@@ -186,7 +186,7 @@ export default class Hp250G6UpdaterPreferences extends ExtensionPreferences {
             rowNow.subtitle = 'Идёт проверка и обновление в фоне…';
             try {
                 Gio.DBus.session.call(
-                    'org.gnome.Shell', '/org/hp250g6/Updater', 'org.hp250g6.Updater',
+                    'org.gnome.Shell', '/org/hp250/Updater', 'org.hp250.Updater',
                     'RunNow', null, null, Gio.DBusCallFlags.NONE, 5000, cancellable,
                     (conn, res) => {
                         if (closed || cancellable.is_cancelled()) return;

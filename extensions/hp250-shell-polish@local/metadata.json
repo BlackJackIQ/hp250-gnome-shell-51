@@ -1,11 +1,11 @@
 {
-  "uuid": "hp250g6-shell-polish@local",
+  "uuid": "hp250-shell-polish@local",
   "name": "HP 250 G6: Оболочка и стиль",
   "description": "Шторка 2×2, чистка суффикса (США), сохранение скриншотов в Pictures/Screenshots, автосинк светлой/тёмной TN-темы и инспектор среды.",
   "shell-version": [
     "51",
     "52"
   ],
-  "settings-schema": "org.gnome.shell.extensions.hp250g6-shell-polish",
+  "settings-schema": "org.gnome.shell.extensions.hp250-shell-polish",
   "version-name": "2"
 }

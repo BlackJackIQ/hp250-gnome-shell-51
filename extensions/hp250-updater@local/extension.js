@@ -4,11 +4,11 @@ import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as MessageTray from 'resource:///org/gnome/shell/ui/messageTray.js';
 
-const WORKER_BIN = '/usr/local/bin/hp250g6-auto-update';
-const LOG_PATH = GLib.build_filenamev([GLib.get_home_dir(), '.cache', 'hp250g6-updater.log']);
+const WORKER_BIN = '/usr/local/bin/hp250-auto-update';
+const LOG_PATH = GLib.build_filenamev([GLib.get_home_dir(), '.cache', 'hp250-updater.log']);
 
 const DBUS_IFACE = `<node>
-  <interface name="org.hp250g6.Updater">
+  <interface name="org.hp250.Updater">
     <method name="RunNow">
       <arg type="s" direction="out" name="status"/>
     </method>
@@ -19,7 +19,7 @@ const DBUS_IFACE = `<node>
   </interface>
 </node>`;
 
-export default class Hp250G6UpdaterExtension extends Extension {
+export default class Hp250UpdaterExtension extends Extension {
     enable() {
         this._settings = this.getSettings();
         this._timerId = 0;
@@ -29,7 +29,7 @@ export default class Hp250G6UpdaterExtension extends Extension {
         this._sourceDestroyId = 0;
 
         this._dbus = Gio.DBusExportedObject.wrapJSObject(DBUS_IFACE, this);
-        this._dbus.export(Gio.DBus.session, '/org/hp250g6/Updater');
+        this._dbus.export(Gio.DBus.session, '/org/hp250/Updater');
 
         if (this._pendingResult) {
             const pending = this._pendingResult;
@@ -37,7 +37,7 @@ export default class Hp250G6UpdaterExtension extends Extension {
             this._handleResult(pending.data, pending.manual);
         }
 
-        const stampFile = GLib.build_filenamev([GLib.get_user_runtime_dir(), 'hp250g6-updater-session-ran']);
+        const stampFile = GLib.build_filenamev([GLib.get_user_runtime_dir(), 'hp250-updater-session-ran']);
         if (this._settings.get_boolean('auto-run-on-login') && !GLib.file_test(stampFile, GLib.FileTest.EXISTS)) {
             const delay = Math.max(5, Math.min(300, this._settings.get_int('startup-delay-sec')));
             this._timerId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, delay, () => {
@@ -133,7 +133,7 @@ export default class Hp250G6UpdaterExtension extends Extension {
         try {
             Gio.Subprocess.new(argv, Gio.SubprocessFlags.NONE);
         } catch (e) {
-            logError(e, 'hp250g6-updater: spawn failed');
+            logError(e, 'hp250-updater: spawn failed');
         }
     }
 
@@ -170,14 +170,14 @@ export default class Hp250G6UpdaterExtension extends Extension {
                     }
                     this._handleResult(data, manual);
                 } catch (e) {
-                    logError(e, 'hp250g6-updater: parse worker output failed');
+                    logError(e, 'hp250-updater: parse worker output failed');
                     if (this._settings)
                         this._emitFinished('error', 0);
                 }
             });
         } catch (e) {
             this._running = false;
-            logError(e, 'hp250g6-updater: failed to launch worker');
+            logError(e, 'hp250-updater: failed to launch worker');
             this._emitFinished('error', 0);
         }
     }
@@ -200,7 +200,7 @@ export default class Hp250G6UpdaterExtension extends Extension {
                 this._spawnDetached(['gnome-text-editor', logFile]);
         };
         const openTermUpdate = () => this._spawnDetached([
-            'ptyxis', '--', 'bash', '-lc', `${WORKER_BIN} --interactive; echo; /usr/local/bin/hp250g6-health; echo; read -rp "Нажмите Enter для закрытия..."`,
+            'ptyxis', '--', 'bash', '-lc', `${WORKER_BIN} --interactive; echo; /usr/local/bin/hp250-health; echo; read -rp "Нажмите Enter для закрытия..."`,
         ]);
         const doReboot = () => this._spawnDetached(['gnome-session-quit', '--reboot']);
         if (status === 'updated') {

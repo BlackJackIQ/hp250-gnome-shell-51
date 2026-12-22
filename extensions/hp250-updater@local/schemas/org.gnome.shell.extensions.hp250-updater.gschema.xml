@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-  <schema id="org.gnome.shell.extensions.hp250g6-updater" path="/org/gnome/shell/extensions/hp250g6-updater/">
+  <schema id="org.gnome.shell.extensions.hp250-updater" path="/org/gnome/shell/extensions/hp250-updater/">
     <key name="auto-run-on-login" type="b">
       <default>true</default>
       <summary>Run background update once after login</summary>

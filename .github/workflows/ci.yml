@@ -1,5 +1,14 @@
 name: CI
-on: [push, pull_request]
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
 jobs:
   validate-esm:
     runs-on: ubuntu-latest
@@ -13,11 +22,11 @@ jobs:
           for s in extensions/*/schemas; do glib-compile-schemas --strict "$s"; done
           python3 - <<'PY'
           import json, pathlib
-          metas = sorted(pathlib.Path("extensions").glob("hp250g6-*@local/metadata.json"))
-          assert len(metas) == 4
+          metas = sorted(pathlib.Path("extensions").glob("hp250-*@local/metadata.json"))
+          assert len(metas) == 4, f"expected 4 extensions, got {len(metas)}"
           for m in metas:
               d = json.loads(m.read_text())
-              assert "51" in d["shell-version"]
+              assert "51" in d["shell-version"], f"missing shell-version 51 in {m}"
               print("META_OK", d["uuid"], d["shell-version"])
           PY
           gjs -c '
@@ -27,4 +36,4 @@ jobs:
             Reflect.parse(new TextDecoder().decode(bytes), {target: "module"});
             print("JS_ESM_OK " + p);
           }
-          ' extensions/hp250g6-*@local/*.js
+          ' extensions/hp250-*@local/*.js

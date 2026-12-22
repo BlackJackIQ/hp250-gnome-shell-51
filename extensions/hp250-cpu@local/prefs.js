@@ -4,7 +4,7 @@ import GLib from 'gi://GLib';
 import Gtk from 'gi://Gtk';
 import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
-const SYS_CTL = '/usr/local/bin/hp250g6-sys-ctl';
+const SYS_CTL = '/usr/local/bin/hp250-sys-ctl';
 
 function runAsync(argv, cancellable, cb) {
     try {
@@ -23,7 +23,7 @@ function runAsync(argv, cancellable, cb) {
     }
 }
 
-export default class Hp250G6CpuPreferences extends ExtensionPreferences {
+export default class Hp250CpuPreferences extends ExtensionPreferences {
     fillPreferencesWindow(window) {
         const page = new Adw.PreferencesPage({
             title: 'Процессор и RAPL',
@@ -76,7 +76,7 @@ export default class Hp250G6CpuPreferences extends ExtensionPreferences {
 
         const grpRapl = new Adw.PreferencesGroup({
             title: 'Лимиты мощности RAPL',
-            description: 'Потолок 15 Вт (замер при 25 Вт показал пик 9.22 Вт / 2388 МГц / 70 °C). Сохраняется в 80-hp250g6-hw.rules.',
+            description: 'Потолок 15 Вт (замер при 25 Вт показал пик 9.22 Вт / 2388 МГц / 70 °C). Сохраняется в 80-hp250-hw.rules.',
         });
         const spinPl1 = Adw.SpinRow.new_with_range(6, 15, 1);
         spinPl1.title = 'PL1 — длительный лимит (Вт)';

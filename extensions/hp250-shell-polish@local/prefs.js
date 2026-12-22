@@ -20,7 +20,7 @@ function readText(path) {
     return '';
 }
 
-export default class Hp250G6ShellPolishPreferences extends ExtensionPreferences {
+export default class Hp250ShellPolishPreferences extends ExtensionPreferences {
     fillPreferencesWindow(window) {
         const settings = this.getSettings();
         const page = new Adw.PreferencesPage({

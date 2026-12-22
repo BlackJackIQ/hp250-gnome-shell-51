@@ -1,5 +1,5 @@
 {
-  "uuid": "hp250g6-cpu@local",
+  "uuid": "hp250-cpu@local",
   "name": "HP 250 G6: Процессор и RAPL",
   "description": "Телеметрия Intel Pentium N4200 (x86_pkg_temp), планировщик intel_cpufreq, Turbo Boost и лимиты мощности RAPL (6–15 Вт).",
   "shell-version": ["51", "52"],

@@ -4,7 +4,7 @@ import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as Keyboard from 'resource:///org/gnome/shell/ui/status/keyboard.js';
 
-export default class Hp250G6ShellPolishExtension extends Extension {
+export default class Hp250ShellPolishExtension extends Extension {
     enable() {
         this._settings = this.getSettings();
         this._timeouts = new Set();

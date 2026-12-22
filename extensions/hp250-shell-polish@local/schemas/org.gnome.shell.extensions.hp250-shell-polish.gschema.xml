@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-  <schema id="org.gnome.shell.extensions.hp250g6-shell-polish" path="/org/gnome/shell/extensions/hp250g6-shell-polish/">
+  <schema id="org.gnome.shell.extensions.hp250-shell-polish" path="/org/gnome/shell/extensions/hp250-shell-polish/">
     <key name="clean-layout-names" type="b">
       <default>true</default>
       <summary>Strip region suffixes like (USA) in keyboard layout OSD and menu</summary>

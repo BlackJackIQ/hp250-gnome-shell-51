@@ -1,5 +1,5 @@
 {
-  "uuid": "hp250g6-system@local",
+  "uuid": "hp250-system@local",
   "name": "HP 250 G6: Система, память и сеть",
   "description": "Инспектор и управление системными твиками Arch Linux: Quad9 DoT, BBR+FQ, Wi-Fi AC 3168, zram0, THP, SATA SSD, paccache и journald.",
   "shell-version": [
